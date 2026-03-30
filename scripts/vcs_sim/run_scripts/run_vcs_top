@@ -1,0 +1,102 @@
+export FSDB_ENV_MAX_GLITCH_NUM=0
+export FSDB_ENV_DUMP_SEQ_NUM=1
+export FSDB_SVA_SUCCESS=1
+#export NOVAS_DA_EXPAND_BIG_BUS=1
+#export NOVAS_DA_EXPAND_BUS_SIZE=1
+
+vcs \
++lint=all \
++v2k \
++libverbose \
++nospecify \
++notimingcheck \
++vcs+lic+wait \
++define+$2 \
++incdir+./ \
+-y ./ \
+-debug_access+pp+f+fn+nomemcbk -debug_region+cell+encrypt \
+-debug_region=cell+encrypt \
+-debug_access+dmptf \
+-full64 \
+-debug_acc+all -debug_region+cell+encrypt \
+-debug_access+r \
+-debug_access+classdbg \
+-debug_pp \
+-Mupdate \
+-lca \
+-kdb \
+-P $VERDI_HOME/share/PLI/VCS/LINUX64/novas.tab $VERDI_HOME/share/PLI/VCS/LINUX64/pli.a \
+-V \
+-line \
+-cm line+tgl+fsm+cond+branch+assert -cm_libs yv   -cm_noconst \
+-cm_hier coverage_config_file \
+-R \
+-sverilog \
+-lm -lc \
+-v /lab/libraries/avago/digital/cln03ffe_MH143/tsmc3ffe_sc05t0750v.Rev_v1.1.8/verilog/tsmc3ffe_sc05t0750v.v \
+-v /lab/libraries/avago/digital/cln03ffe_MH143/tsmc3ffe_sc05t0750v.Rev_v1.1.8/verilog/udp.u \
+-f $1 \
+-l vcs.log
+
+NNN=1
+while [ "${NNN}" -ne 0 ]
+do
+  SEED=123456
+# SEED=`date +%N|sed s/...$//`
+
+#-------------------------------------------------------------------------------
+# Test Caseses
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# VCS Debug
+#-------------------------------------------------------------------------------
+# REGISTER_ACCESS_APB
+  ./simv -cm line+tgl+fsm+cond+branch+assert +vcs+lic+wait +fsdb+functions \
+  +ntb_random_seed=${SEED} \
+  +TESTNAME="T001" \
+  -cm_test "T001" \
+  -cm_name T001_${SEED} \
+  +VCSMODE="DEBUG" \
+  | tee ./logs/simv_T001_${SEED}.log
+
+# REGISTER_ACCESS_AHB
+  ./simv -cm line+tgl+fsm+cond+branch+assert +vcs+lic+wait +fsdb+functions \
+  +ntb_random_seed=${SEED} \
+  +TESTNAME="T002" \
+  -cm_test "T002" \
+  -cm_name T002_${SEED} \
+  +VCSMODE="DEBUG" \
+  | tee ./logs/simv_T002_${SEED}.log
+
+# RESET Sequence
+  ./simv -cm line+tgl+fsm+cond+branch+assert +vcs+lic+wait +fsdb+functions \
+  +ntb_random_seed=${SEED} \
+  +TESTNAME="T003" \
+  -cm_test "T003" \
+  -cm_name T003_${SEED} \
+  +VCSMODE="DEBUG" \
+  | tee ./logs/simv_T003_${SEED}.log
+
+# TDR Programming
+  ./simv -cm line+tgl+fsm+cond+branch+assert +vcs+lic+wait +fsdb+functions \
+  +ntb_random_seed=${SEED} \
+  +TESTNAME="T004" \
+  -cm_test "T004" \
+  -cm_name T004_${SEED} \
+  +VCSMODE="DEBUG" \
+  | tee ./logs/simv_T004_${SEED}.log
+
+
+# Functional Mode
+  ./simv -cm line+tgl+fsm+cond+branch+assert +vcs+lic+wait +fsdb+functions \
+  +ntb_random_seed=${SEED} \
+  +TESTNAME="T005" \
+  -cm_test "T005" \
+  -cm_name T005_${SEED} \
+  +VCSMODE="DEBUG" \
+  | tee ./logs/simv_T005_${SEED}.log
+
+
+NNN=`expr ${NNN} - 1`
+done

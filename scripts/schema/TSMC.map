@@ -1,0 +1,93 @@
+cell {*AND2*}       shape and      ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*AND2I*}      shape and      ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*AND3*}       shape and      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}}
+cell {*AND4*}       shape and      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}}
+cell {*AND6*}       shape and      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}  {i4 input normal}     {i5 input normal}}
+cell {*AND8*}       shape and      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}  {i4 input normal}     {i5 input normal} {i6 input normal} {i7 input normal}}
+cell {*BALAND2*}    shape and      ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*BALNAND2*}   shape and      ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*BALNOR2*}    shape nor      ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*BDFF*}       shape flipflop ports {{q output normal} {d input normal}  {phi input clock}}
+cell {*BDFFN*}      shape flipflop ports {{q output normal} {d input normal}  {phi input nclock}}
+cell {*BDFFNRS*}    shape flipflop ports {{q output normal} {d input normal}  {phi input nclock} {resetb input nreset} {setb input nset}}
+cell {*BDFFR*}      shape flipflop ports {{q output normal} {d input normal}  {phi input clock}  {resetb input nreset}}
+cell {*BDFFRS*}     shape flipflop ports {{q output normal} {d input normal}  {phi input clock}  {resetb input nreset} {setb input nset}}
+cell {*BDFFS*}      shape flipflop ports {{q output normal} {d input normal}  {phi input clock}  {setb input nset}}
+cell {*BDLAT*}      shape latch    ports {{q output normal} {d input normal}  {phi input clock}}
+cell {*BDLATN*}     shape latch    ports {{q output normal} {d input normal}  {phi input nclock}}
+cell {*BDLATR*}     shape latch    ports {{q output normal} {d input normal}  {phi input clock}  {resetb input nreset}}
+cell {*BSDFF*}      shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input clock}}
+cell {*BSDFFR*}     shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input clock}  {resetb input nreset}}
+cell {*BSDFFRS*}    shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input clock}  {resetb input nreset} {setb input nset}}
+cell {*BSDFFS*}     shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input clock}  {setb input nset}}
+cell {*BUF*}        shape buf      ports {{o output normal} {i input normal}}
+cell {*CKENOA*}     shape flipflop ports {{o output normal} {i0 input normal} {i1 input enable}  {phi input clock}}
+cell {*CKMUX2*}     shape flipflop ports {{o output normal} {i0 input normal} {i1 input normal} {sel input selector}}
+cell {*CKMUX2I*}    shape flipflop ports {{o output normal} {i0 input normal} {i1 input normal} {sel input nselector}}
+cell {*DFF*}        shape flipflop ports {{q output normal} {d input normal}  {phi input clock}}
+cell {*DFFN*}       shape flipflop ports {{q output normal} {d input normal}  {phi input nclock}}
+cell {*DFFNR*}      shape flipflop ports {{q output normal} {d input normal}  {phi input nclock} {resetb input nreset}}
+cell {*DFFNRS*}     shape flipflop ports {{q output normal} {d input normal}  {phi input nclock} {resetb input nreset} {setb input nset}}
+cell {*DFFNS*}      shape flipflop ports {{q output normal} {d input normal}  {phi input nclock} {setb input nset}}
+cell {*DFFR*}       shape flipflop ports {{q output normal} {d input normal}  {phi input clock}  {resetb input nreset}}
+cell {*DFFRS*}      shape flipflop ports {{q output normal} {d input normal}  {phi input clock}  {resetb input nreset} {setb input nset}}
+cell {*DFFS*}       shape flipflop ports {{q output normal} {d input normal}  {phi input clock}  {setb input nset}}
+cell {*DLAT*}       shape latch    ports {{q output normal} {d input normal}  {phi input clock}}
+cell {*DLATLN*}     shape latch    ports {{q output normal} {d input normal}  {phi input nclock}}
+cell {*DLATN*}      shape latch    ports {{q output normal} {d input normal}  {phi input nclock}}
+cell {*DLATNS*}     shape latch    ports {{q output normal} {d input normal}  {phi input nclock} {setb input nset}}
+cell {*DLATRS*}     shape latch    ports {{q output normal} {d input normal}  {phi input clock}  {resetb input nreset} {setb input nset}}
+cell {*DLATS*}      shape latch    ports {{q output normal} {d input normal}  {phi input clock}  {setb input nset}}
+cell {*INV*}        shape not      ports {{o output normal} {i input normal}}
+cell {*INVA*}       shape not      ports {{o output normal} {i input normal}}
+cell {*MUX2*}       shape mux      ports {{o output normal} {i0 input normal} {i1 input normal}  {sel input selector}}
+cell {*MUX2I*}      shape mux      ports {{o output normal} {i0 input normal} {i1 input normal}  {sel input nselector}}
+cell {*MUX3*}       shape mux      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}      {sel0 input selector} {sel1 input selector}}
+cell {*MUX4*}       shape mux      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}      {i3 input normal}     {sel0 input selector} {sel1 input selector}}
+cell {*MUX4I*}      shape mux      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}      {i3 input normal}     {sel0 input selector} {sel1 input selector}}
+cell {*NAND2*}      shape nand     ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*NAND2I*}     shape nand     ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*NAND3*}      shape nand     ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}}
+cell {*NAND3I*}     shape nand     ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}}
+cell {*NAND4*}      shape nand     ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}}
+cell {*NAND4I*}     shape nand     ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}}
+cell {*NOR2*}       shape nor      ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*NOR2I*}      shape nor      ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*NOR3*}       shape nor      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}}
+cell {*NOR3I*}      shape nor      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}}
+cell {*NOR4*}       shape nor      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}}
+cell {*NOR4I*}      shape nor      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}}
+cell {*OR2*}        shape or       ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*OR3*}        shape or       ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}}
+cell {*OR4*}        shape or       ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}}
+cell {*OR6*}        shape or       ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}  {i4 input normal}     {i5 input normal}}
+cell {*OR8*}        shape or       ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}  {i4 input normal}     {i5 input normal} {i6 input normal} {i7 input normal}}
+cell {*RESYNC*}     shape flipflop ports {{q output normal} {d input normal}  {phi input clock}}
+cell {*RESYNCR*}    shape flipflop ports {{q output normal} {d input normal}  {phi input clock}  {resetb input nreset}}
+cell {*RESYNCS*}    shape flipflop ports {{q output normal} {d input normal}  {phi input clock}  {setb input nset}}
+cell {*SDFF*}       shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input clock}}
+cell {*SDFFN*}      shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input nclock}}
+cell {*SDFFNR*}     shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input nclock} {resetb input nreset}}
+cell {*SDFFNRS*}    shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input nclock} {resetb input nreset} {setb input nset}}
+cell {*SDFFNS*}     shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input nclock} {setb input nset}}
+cell {*SDFFR*}      shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input clock}  {resetb input nreset}}
+cell {*SDFFRS*}     shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input clock}  {resetb input nreset} {setb input nset}}
+cell {*SDFFS*}      shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {ti input normal}     {phi input clock}  {setb input nset}}
+cell {*SRESYNC*}    shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {te input normal}     {phi input clock}}
+cell {*SRESYNC3*}   shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {te input normal}     {phi input clock}}
+cell {*SRESYNC3R*}  shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {te input normal}     {phi input clock} {resetb input nreset}}
+cell {*SRESYNC3RS*} shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {te input normal}     {phi input clock} {resetb input nreset}  {setb input nset}}
+cell {*SRESYNC3S*}  shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {te input normal}     {phi input clock} {setb input nset}}
+cell {*SRESYNCR*}   shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {te input normal}     {phi input clock} {resetb input nreset}}
+cell {*SRESYNCRS*}  shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {te input normal}     {phi input clock} {resetb input nreset}  {setb input nset}}
+cell {*SRESYNCS*}   shape flipflop ports {{q output normal} {d input normal}  {te input enable}  {te input normal}     {phi input clock} {setb input nset}}
+cell {*TIEHI*}      shape bufif1   ports {{o output normal}}
+cell {*TIELO*}      shape bufif0   ports {{o output normal}}
+cell {*XNOR2*}      shape xnor     ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*XNOR3*}      shape xnor     ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}}
+cell {*XNOR4*}      shape xnor     ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}}
+cell {*XNOR6*}      shape xnor     ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}  {i4 input normal}     {i5 input normal}}
+cell {*XOR2*}       shape xor      ports {{o output normal} {i0 input normal} {i1 input normal}}
+cell {*XOR3*}       shape xor      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}}
+cell {*XOR4*}       shape xor      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}}
+cell {*XOR6*}       shape xor      ports {{o output normal} {i0 input normal} {i1 input normal}  {i2 input normal}     {i3 input normal}  {i4 input normal}     {i5 input normal}}
